@@ -23,7 +23,7 @@ struct InsertionInfo
 double calcularCusto(Data& data, vector<int>& v);
 void exibirSolucao(Solucao *s);
 vector<int> todosOsNos(Data& data);
-void escolher3NosAleatorios(Solucao *s, vector<int> v);
+void escolher3NosAleatorios(Solucao *s, vector<int> &v);
 void nosRestantes(Solucao *s, vector<int> v, vector<int> &cl);
 Solucao construcao(Data &data);
 vector<InsertionInfo> calcularCustoInsercao(Data &data, Solucao *s, vector<int>& cl);
@@ -93,26 +93,23 @@ vector<int> todosOsNos(Data& data)
     return v;
 }
 
-void escolher3NosAleatorios(Solucao *s, vector<int> v) 
+void escolher3NosAleatorios(Solucao *s, vector<int>& v)
 {
-    int count;
-    for(int i = 0; i <= 2; i++) 
-    { 
-        int a = rand()%v.size(); 
-        count = 0;
-        for(int j = 0; j<s->sequencia.size(); j++)
+    int inseridos = 0;
+
+    while (inseridos < 3)
+    {
+        int a = rand() % v.size();
+
+        if (find(s->sequencia.begin(), s->sequencia.end(), v[a]) 
+            == s->sequencia.end())
         {
-            if(s->sequencia[j]!=v[a])
-            {
-                count++;
-            }
-            else continue;
+            s->sequencia.insert(s->sequencia.end() - 1, v[a]);
+            inseridos++;
         }
-        if (count == s->sequencia.size())
-        s->sequencia.insert(s->sequencia.end()-1, v[a]); 
-        else i--;
     }
 }
+
 
 void nosRestantes(Solucao *s, vector<int> v, vector<int> &cl) 
 { 
